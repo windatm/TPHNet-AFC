@@ -1,0 +1,11 @@
+# Nebula (Trizna et al., 2024). Widths match TransformerEncoderChunks defaults:
+# d_model 64, 8 heads, feed-forward 256, 2 layers, chunk 64.
+# max_length 512 is the published prefix. The chunk size is fixed in the module.
+name: nebula
+max_length: 512
+max_words: 800
+hidden_dim: 64
+transformer_layers: 2
+transformer_heads: 8
+dropout: 0.3
+window: head

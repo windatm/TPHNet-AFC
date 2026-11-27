@@ -2,7 +2,7 @@
 
 Malware family classification from Windows API call sequences.
 
-The main model is TPHNet (`epaht` in configs) with ACT-Loss (`use_afc_loss`). BERT, CANINE, RTF, LSTM, and BEACON are included as baselines. Training is config-driven via the `malware-clf` CLI.
+The main model is TPHNet (`epaht` in configs) with ACT-Loss (`use_afc_loss`). BERT, CANINE, RTF, LSTM, BEACON, CAFTrans, Nebula, and GateFormer-CS are included as baselines. Training is config-driven via the `malware-clf` CLI.
 
 ## Setup
 
@@ -119,6 +119,22 @@ Five-seed AVAST scores are under `results/`. The summary workbook is `results/an
 malware-clf train --model epaht_calls_32 --dataset avast --train-config epaht_avast
 malware-clf train --model epaht_calls_32 --dataset avast --train-config epaht_avast --window head
 malware-clf train --model epaht --dataset avast --train-config epaht_avast --window head
+```
+
+## CAFTrans, Nebula, and GateFormer-CS
+
+These three baselines read a prefix of the API-name sequence. Five-seed runs for all six datasets are under `results/`. They are not part of `results/analysis/multiseed/summary.json`, which stays the main comparison table. Checkpoint selection is validation macro AUC, and training uses class-weighted cross-entropy, as for the other models in this package.
+
+CAFTrans (`configs/model/caftrans.yaml`, train config `caftrans_v2`) follows Qian and Cong: the first 200 API calls, hidden width 512, six encoders, and eight heads. The schedule is AdamW at `1e-4`, no weight decay, 100 epochs, and micro-batch 8 with gradient accumulation 8. The published Catak score is not a target on this split.
+
+Nebula (`configs/model/nebula.yaml`, train config `nebula`) is a chunked Transformer on the first 512 in-vocabulary API names. Widths match the published `TransformerEncoderChunks` defaults: `d_model` 64, 8 heads, feed-forward 256, 2 layers, chunk 64. Pretrained BPE weights are not loaded. The schedule is AdamW at `2.5e-4`, weight decay 0.01, 20 epochs, and batch 32.
+
+GateFormer-CS (`configs/model/gateformer.yaml`, train config `gateformer`) adds CSGA and MDGF on that Nebula backbone and uses the same schedule. Fusion choices the source paper leaves unnamed are fixed in the module. The paper's five-minute fold budget is not used.
+
+```bash
+malware-clf train --model caftrans --dataset avast --train-config caftrans_v2
+malware-clf train --model nebula --dataset avast --train-config nebula
+malware-clf train --model gateformer --dataset avast --train-config gateformer
 ```
 
 ## Layout

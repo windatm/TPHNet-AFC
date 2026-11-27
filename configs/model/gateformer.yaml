@@ -1,0 +1,11 @@
+# GateFormer-CS (Liu, Wang, and Wu, ICCNS 2025) on the Nebula backbone.
+# Widths stay at d_model 64, 8 heads, feed-forward 256, 2 layers, chunk 64.
+# max_length 512 is the Nebula prefix. Gates are fixed in the module.
+name: gateformer
+max_length: 512
+max_words: 800
+hidden_dim: 64
+transformer_layers: 2
+transformer_heads: 8
+dropout: 0.3
+window: head

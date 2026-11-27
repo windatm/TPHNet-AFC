@@ -1,0 +1,10 @@
+# CAFTrans (Qian and Cong, Sensors 2024, Table 2).
+# First 200 API calls, hidden width 512, six encoders, eight heads.
+name: caftrans
+max_length: 200
+max_words: 800
+hidden_dim: 512
+transformer_layers: 6
+transformer_heads: 8
+dropout: 0.1
+window: head

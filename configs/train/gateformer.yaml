@@ -1,0 +1,17 @@
+# Same schedule as Nebula: AdamW 2.5e-4, weight decay 0.01, 20 epochs.
+# The paper's five-minute fold budget is not used. Checkpoint is validation macro AUC.
+# Width 64 and length 512 fit a batch of 32 on 16 GB.
+output_dir: ./results
+epochs: 20
+batch_size: 32
+learning_rate: 2.5e-4
+weight_decay: 0.01
+warmup_steps: 0
+lr_scheduler_type: constant
+seed: 75
+use_class_weights: true
+fp16: false
+dataloader_num_workers: 0
+gradient_accumulation_steps: 1
+metric_for_best_model: eval_auc
+save_total_limit: 1

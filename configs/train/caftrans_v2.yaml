@@ -1,0 +1,16 @@
+# CAFTrans schedule: AdamW 1e-4, no decay, 100 epochs, effective batch 64.
+# Micro-batch 8 with accumulation 8 stays inside 16 GB at width 512 and length 200.
+output_dir: ./results
+epochs: 100
+batch_size: 8
+learning_rate: 1.0e-4
+weight_decay: 0.0
+warmup_steps: 0
+lr_scheduler_type: constant
+seed: 75
+use_class_weights: true
+fp16: false
+dataloader_num_workers: 0
+gradient_accumulation_steps: 8
+metric_for_best_model: eval_auc
+save_total_limit: 1
